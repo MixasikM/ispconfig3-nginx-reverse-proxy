@@ -6,8 +6,6 @@
 
 Event-driven ISPConfig 3 server plugin and templates to run **Nginx** in front of **Apache 2.4** as a reverse proxy on **Debian (11/12/13)** and **Ubuntu (22.04/24.04/26.04)** with **ISPConfig 3.2 / 3.3** and **PHP 8.0–8.4**.
 
-> **Upstream Note:** Native support for *Apache behind an Nginx proxy* is planned on the ISPConfig 3.4 roadmap (issue `#6479`). This v2.0 release bridges ISPConfig 3.2/3.3 cleanly right now with an upstream-friendly plugin architecture.
-
 ## How It Works
 
 - **Nginx** binds public ports `80` and `443` (optional per-site IPv4/IPv6), terminates TLS 1.2/1.3 & HTTP/2, handles ACME HTTP-01 challenges (`/.well-known/acme-challenge/`), performs HTTP→HTTPS and SEO redirects, serves/caches static assets, and proxies dynamic requests (and `/stats/`) to Apache over HTTP/1.1 keepalive (`127.0.0.1:82`).
