@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [develop, v2, main]
+    branches: [master, develop, v2, main]
   pull_request:
-    branches: [develop, v2, main]
+    branches: [master, develop, v2, main]
 
 jobs:
   php-tests:

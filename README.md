@@ -1,6 +1,6 @@
 # ISPConfig 3 — Nginx Reverse Proxy Plugin (v2.0)
 
-[![CI](https://github.com/MixasikM/ispconfig3-nginx-reverse-proxy/actions/workflows/ci.yml/badge.svg?branch=v2)](https://github.com/MixasikM/ispconfig3-nginx-reverse-proxy/actions/workflows/ci.yml)
+[![CI](https://github.com/MixasikM/ispconfig3-nginx-reverse-proxy/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/MixasikM/ispconfig3-nginx-reverse-proxy/actions/workflows/ci.yml)
 
 **Documentation:** [Upgrade Guide (v1.x → v2.0)](UPGRADE.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
 
