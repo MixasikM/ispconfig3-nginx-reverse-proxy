@@ -1,5 +1,9 @@
 # ISPConfig 3 — Nginx Reverse Proxy Plugin (v2.0)
 
+[![CI](https://github.com/MixasikM/ispconfig3-nginx-reverse-proxy/actions/workflows/ci.yml/badge.svg?branch=v2)](https://github.com/MixasikM/ispconfig3-nginx-reverse-proxy/actions/workflows/ci.yml)
+
+**Documentation:** [Upgrade Guide (v1.x → v2.0)](UPGRADE.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
+
 Event-driven ISPConfig 3 server plugin and templates to run **Nginx** in front of **Apache 2.4** as a reverse proxy on **Debian (11/12/13)** and **Ubuntu (22.04/24.04/26.04)** with **ISPConfig 3.2 / 3.3** and **PHP 8.0–8.4**.
 
 > **Upstream Note:** Native support for *Apache behind an Nginx proxy* is planned on the ISPConfig 3.4 roadmap (issue `#6479`). This v2.0 release bridges ISPConfig 3.2/3.3 cleanly right now with an upstream-friendly plugin architecture.
@@ -81,6 +85,10 @@ Event-driven ISPConfig 3 server plugin and templates to run **Nginx** in front o
    apache2ctl -t && systemctl restart apache2
    nginx -t && systemctl restart nginx
    ```
+
+## Upgrading from v1.x
+
+If you already run v1.x in production, follow the step-by-step migration checklist in [UPGRADE.md](UPGRADE.md) (covering `/etc/nginx/conf.d/restrictions.conf`, `rewrite_to_https`, opt-in HSTS, `acme.sh`, and `mod_remoteip`). Full release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Operational Notes
 
