@@ -28,6 +28,7 @@ mkdir -p "${WEB_ROOT}" "${VHOST_DIR}" \
     /usr/local/ispconfig/interface/acme/.well-known/acme-challenge \
     /usr/share/awstats/icon
 
+rm -f /etc/nginx/conf.d/default.conf
 cp "${REPO_ROOT}/etc/nginx/letsencrypt.conf" /etc/nginx/letsencrypt.conf
 cp "${REPO_ROOT}/etc/nginx/proxy_params.conf" /etc/nginx/proxy_params.conf
 cp "${REPO_ROOT}/etc/nginx/ssl_settings.conf" /etc/nginx/ssl_settings.conf
@@ -36,17 +37,18 @@ cp "${REPO_ROOT}/etc/nginx/conf.d/proxy_cache.conf" /etc/nginx/conf.d/proxy_cach
 cp "${REPO_ROOT}/etc/nginx/conf.d/restrictions.conf" /etc/nginx/conf.d/restrictions.conf
 cp "${REPO_ROOT}/etc/nginx/conf.d/upstreams.conf" /etc/nginx/conf.d/upstreams.conf
 
+SSL_LEAF="${TMP_DIR}/leaf.crt"
 SSL_CERT="${TMP_DIR}/test.crt"
 SSL_KEY="${TMP_DIR}/test.key"
 
 if command -v openssl >/dev/null 2>&1; then
     openssl req -x509 -nodes -newkey rsa:2048 \
         -keyout "${SSL_KEY}" \
-        -out "${SSL_CERT}" \
+        -out "${SSL_LEAF}" \
         -days 1 \
         -subj "/CN=https.example.com" >/dev/null 2>&1
     # Duplicate cert block so acme.sh fullchain detection (>=2 PEM blocks) matches
-    cat "${SSL_CERT}" >> "${SSL_CERT}"
+    cat "${SSL_LEAF}" "${SSL_LEAF}" > "${SSL_CERT}"
 else
     echo "openssl is required to generate test TLS certificate" >&2
     exit 1
@@ -78,4 +80,5 @@ http {
 }
 EOF
 
+"${NGINX_BIN}" -v
 "${NGINX_BIN}" -t -c "${NGINX_CONF}"
